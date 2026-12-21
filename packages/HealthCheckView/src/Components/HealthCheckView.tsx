@@ -1,7 +1,7 @@
 import React, { PureComponent } from 'react';
 import { Icon } from '@neos-project/react-ui-components';
 
-import './HealthCheckView.css';
+import style from './HealthCheckView.module.css';
 import { loadEnvironments } from '../Helper/endpoints';
 import { classnames } from '../Helper/classnames';
 import formatValue from '../Helper/formatValue';
@@ -29,7 +29,7 @@ export class HealthCheckView extends PureComponent {
         const { environments } = this.state;
 
         return environments && Object.keys(environments).length > 0 ? (
-            <div className="health-check">
+            <div className={style['health-check']}>
                 {Object.keys(environments)
                     .filter((environment) => environments[environment].data.status !== 'unavailable')
                     .sort((a, b) => (environments[a].isCurrent ? -1 : 1))
@@ -37,7 +37,10 @@ export class HealthCheckView extends PureComponent {
                         const { label, icon, isCurrent, data } = environments[environment];
                         return (
                             <details
-                                className={classnames('health-check__item', isCurrent && 'health-check__item--current')}
+                                className={classnames(
+                                    style['health-check__item'],
+                                    isCurrent && style['health-check__item--current'],
+                                )}
                                 name="health-check__items"
                                 key={label}
                             >
