@@ -29,7 +29,7 @@ export class HealthCheckView extends PureComponent {
         const { environments } = this.state;
 
         return environments && Object.keys(environments).length > 0 ? (
-            <div className={style['health-check']}>
+            <div className={style.healthCheck}>
                 {Object.keys(environments)
                     .filter((environment) => environments[environment].data.status !== 'unavailable')
                     .sort((a, b) => (environments[a].isCurrent ? -1 : 1))
@@ -38,8 +38,8 @@ export class HealthCheckView extends PureComponent {
                         return (
                             <details
                                 className={classnames(
-                                    style['health-check__item'],
-                                    isCurrent && style['health-check__item--current'],
+                                    style.healthCheckItem,
+                                    isCurrent && style.healthCheckItemCurrent,
                                 )}
                                 name="health-check__items"
                                 key={label}
